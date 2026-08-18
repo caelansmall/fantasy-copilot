@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "name": "standard",
+      "raw_stats": {
+        "pass_yd": 275,
+        "pass_td": 2,
+        "int": 1,
+        "rush_yd": 40,
+        "rush_td": 0,
+        "rec": 5,
+        "rec_yd": 60,
+        "rec_td": 1,
+        "fum_lost": 0
+      },
+      "multipliers": {
+        "pass_yd": 0.04,
+        "pass_td": 4.0,
+        "int": -2.0,
+        "rush_yd": 0.1,
+        "rush_td": 6.0,
+        "rec": 0.0,
+        "rec_yd": 0.1,
+        "rec_td": 6.0,
+        "fum_lost": -2.0
+      },
+      "custom_rules": [],
+      "expected_points": 33.0
+    },
+    {
+      "name": "half_ppr",
+      "raw_stats": {
+        "pass_yd": 275,
+        "pass_td": 2,
+        "int": 1,
+        "rush_yd": 40,
+        "rush_td": 0,
+        "rec": 5,
+        "rec_yd": 60,
+        "rec_td": 1,
+        "fum_lost": 0
+      },
+      "multipliers": {
+        "pass_yd": 0.04,
+        "pass_td": 4.0,
+        "int": -2.0,
+        "rush_yd": 0.1,
+        "rush_td": 6.0,
+        "rec": 0.5,
+        "rec_yd": 0.1,
+        "rec_td": 6.0,
+        "fum_lost": -2.0
+      },
+      "custom_rules": [],
+      "expected_points": 35.5
+    },
+    {
+      "name": "ppr",
+      "raw_stats": {
+        "pass_yd": 275,
+        "pass_td": 2,
+        "int": 1,
+        "rush_yd": 40,
+        "rush_td": 0,
+        "rec": 5,
+        "rec_yd": 60,
+        "rec_td": 1,
+        "fum_lost": 0
+      },
+      "multipliers": {
+        "pass_yd": 0.04,
+        "pass_td": 4.0,
+        "int": -2.0,
+        "rush_yd": 0.1,
+        "rush_td": 6.0,
+        "rec": 1.0,
+        "rec_yd": 0.1,
+        "rec_td": 6.0,
+        "fum_lost": -2.0
+      },
+      "custom_rules": [],
+      "expected_points": 38.0
+    },
+    {
+      "name": "superflex_same_as_ppr_scoring",
+      "raw_stats": {
+        "pass_yd": 300,
+        "pass_td": 3,
+        "int": 0,
+        "rush_yd": 20,
+        "rec": 0,
+        "rec_yd": 0,
+        "rec_td": 0
+      },
+      "multipliers": {
+        "pass_yd": 0.04,
+        "pass_td": 4.0,
+        "int": -2.0,
+        "rush_yd": 0.1,
+        "rush_td": 6.0,
+        "rec": 1.0,
+        "rec_yd": 0.1,
+        "rec_td": 6.0
+      },
+      "custom_rules": [],
+      "expected_points": 26.0
+    },
+    {
+      "name": "guillotine_half_ppr_with_rush_bonus",
+      "raw_stats": {
+        "rush_yd": 120,
+        "rush_td": 1,
+        "rec": 2,
+        "rec_yd": 15
+      },
+      "multipliers": {
+        "rush_yd": 0.1,
+        "rush_td": 6.0,
+        "rec": 0.5,
+        "rec_yd": 0.1
+      },
+      "custom_rules": [
+        {
+          "name": "bonus_rush_yd_100",
+          "stat_key": "rush_yd",
+          "threshold": 100,
+          "bonus": 3.0,
+          "comparison": "gte"
+        }
+      ],
+      "expected_points": 23.5
+    },
+    {
+      "name": "custom_threshold_bonuses",
+      "raw_stats": {
+        "pass_yd": 310,
+        "pass_td": 1,
+        "rec_yd": 105,
+        "rec": 6
+      },
+      "multipliers": {
+        "pass_yd": 0.04,
+        "pass_td": 4.0,
+        "rec_yd": 0.1,
+        "rec": 1.0
+      },
+      "custom_rules": [
+        {
+          "name": "bonus_pass_yd_300",
+          "stat_key": "pass_yd",
+          "threshold": 300,
+          "bonus": 3.0,
+          "comparison": "gte"
+        },
+        {
+          "name": "bonus_rec_yd_100",
+          "stat_key": "rec_yd",
+          "threshold": 100,
+          "bonus": 3.0,
+          "comparison": "gte"
+        }
+      ],
+      "expected_points": 38.9
+    }
+  ]
+}

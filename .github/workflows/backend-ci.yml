@@ -1,0 +1,58 @@
+name: backend-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fantasy
+          POSTGRES_PASSWORD: fantasy
+          POSTGRES_DB: fantasy_copilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fantasy -d fantasy_copilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+asyncpg://fantasy:fantasy@localhost:5432/fantasy_copilot
+      DATABASE_URL_SYNC: postgresql://fantasy:fantasy@localhost:5432/fantasy_copilot
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_KEY: ci-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy app
+      - name: Pytest
+        run: pytest
+      - name: Migrations
+        run: alembic upgrade head
+      - name: Docker build
+        run: docker build -t fantasy-copilot-backend .
